@@ -6,8 +6,6 @@
 # def ping():
 #     return jsonify({"message": "pong!"})
 
-# backend/app/routes.py
-
 
 from flask import Blueprint, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
@@ -59,3 +57,43 @@ def create_book():
 
     # 登録された本の情報を返す
     return jsonify(new_book.to_dict()), 201
+
+
+# 書籍詳細API：特定の本をIDで取得（認証なし）
+@bp.route('/books/<int:book_id>', methods=['GET'])
+def get_book(book_id):
+    # Bookモデルから指定IDの本を検索（なければNone）
+    book = Book.query.get(book_id)
+
+    # 該当本が見つからない場合は404エラーを返す
+    if not book:
+        return jsonify({"error": "本が見つかりません"}), 404
+
+    # 本が存在する場合は、JSONで情報を返す
+    return jsonify(book.to_dict()), 200
+
+
+# 書籍削除API：ログインユーザーが自分の本を削除する
+@bp.route('/books/<int:book_id>', methods=['DELETE'])
+@jwt_required()  # JWTが必要
+def delete_book(book_id):
+    # ログインユーザーのIDをJWTから取得
+    current_user_id = get_jwt_identity()
+
+    # 指定されたIDの本を取得
+    book = Book.query.get(book_id)
+
+    # 本が存在しない場合は404を返す
+    if not book:
+        return jsonify({"error": "本が見つかりません"}), 404
+
+    # 本の所有者がログインユーザーと違う場合は403を返す
+    if book.user_id != current_user_id:
+        return jsonify({"error": "この本を削除する権限がありません"}), 403
+
+    # 問題なければDBから削除
+    db.session.delete(book)
+    db.session.commit()
+
+    # 204 No Content を返す（成功だが内容なし）
+    return '', 204
