@@ -21,4 +21,11 @@ def create_app():
     from .routes import bp
     app.register_blueprint(bp)
 
+    # 🔧 修正点1: modelsをインポート（テーブル定義を読み込み）
+    from . import models
+
+    # 🔧 修正点2: アプリ起動時にテーブル自動作成
+    with app.app_context():
+        db.create_all()
+
     return app
