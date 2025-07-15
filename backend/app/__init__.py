@@ -18,6 +18,11 @@ def create_app():
     db.init_app(app)
     jwt.init_app(app)
 
+    from . import models  #モデルの定義を読み込む
+
+    with app.app_context():
+        db.create_all()  #テーブル作成
+
     from .routes import bp
     app.register_blueprint(bp)
 
