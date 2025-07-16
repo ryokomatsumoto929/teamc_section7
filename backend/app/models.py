@@ -2,8 +2,20 @@ from datetime import datetime
 from . import db
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
+from . import db
+
+<<<<<<< Updated upstream
+
+=======
+# 【要確認！】
+# kazuさんのアドバイスで、下記の db = SQLAlchemy()をコメントアウトして上記 from . import db を追加。
+# backend/app/__init__.py の db = SQLAlchemy()と被ってるから？
+
+# TODO: 下記のコンフリの際のコメントアウト整理すること。
 
 
+# db = SQLAlchemy()
+>>>>>>> Stashed changes
 
 
 # 👤 ユーザーモデル

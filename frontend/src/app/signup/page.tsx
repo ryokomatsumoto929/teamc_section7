@@ -61,7 +61,7 @@ export default function SignupPage() {
         localStorage.setItem("user", JSON.stringify(data.user));
 
         // /books ページに遷移
-        router.push("/books");
+        // router.push("/books");
       } else {
         // 登録失敗
         if (data.field_errors) {
@@ -71,6 +71,7 @@ export default function SignupPage() {
         }
       }
     } catch (err) {
+      console.error(err);
       setErrors({ general: ["サーバーとの接続に失敗しました"] });
     } finally {
       setLoading(false);

@@ -54,15 +54,23 @@ def delete_book(book_id):
     db.session.commit()
     return '', 204
 
+<<<<<<< Updated upstream
 # ✅ 認証関連のルーティング
+=======
+# プリントデバッグを多用する（例：print("########1"), print("########2") など）
+#  → どこまで処理が進んでいるかの確認がしやすくなる
+
+# ✅ 共通：認証関連のルーティング
+>>>>>>> Stashed changes
 
 @bp.route('/auth/signup', methods=['POST'])
 def signup():
     try:
+        print("########1")
         data = request.get_json()
         if not data:
             return jsonify({'error': 'Request data is required'}), 400
-
+        print("########2")
         validation_result = validate_signup_data(data)
         if not validation_result['valid']:
             return jsonify({
@@ -70,28 +78,30 @@ def signup():
                 'field_errors': validation_result['field_errors'],
                 'general_errors': validation_result['general_errors']
             }), 400
-
+        print("########3")
         username = data['username']
         email = data['email']
         password = data['password']
-
+        print("########4")
         if User.query.filter_by(username=username).first():
             return jsonify({'error': 'Username already taken'}), 409
         if User.query.filter_by(email=email).first():
             return jsonify({'error': 'Email already registered'}), 409
-
+        print("########5")
         user = User(username=username, email=email)
         user.set_password(password)
         db.session.add(user)
         db.session.commit()
-
+        print("########6")
         access_token = create_access_token(identity=str(user.id))
         return jsonify({
             'message': 'User created successfully',
             'access_token': access_token,
             'user': user.to_dict()
         }), 201
-    except Exception:
+    # Kazuさんよりアドバイスいただき 下記エラーハンドリング追加
+    except Exception as e:
+        print(e)
         db.session.rollback()
         return jsonify({'error': 'Registration failed'}), 500
 
