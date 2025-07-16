@@ -2,8 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useRedirectIfAuthenticated } from "../hooks/useAuth";
 
 export default function SignupPage() {
+  // ログイン済みの場合は/booksへリダイレクト
+  useRedirectIfAuthenticated();
+
   const [formData, setFormData] = useState({
     username: "",
     email: "",
