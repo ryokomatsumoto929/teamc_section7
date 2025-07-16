@@ -7,15 +7,18 @@ import React, { JSX } from "react"; // JSX型エラー対策
 import useSWR from "swr";
 
 export default function BooksPage(): JSX.Element {
-  const { data, error, isLoading } = useSWR("/api/books", async (url) => {
-    const res = await fetch(url, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
-      },
-    });
-    if (!res.ok) throw new Error("エラー");
-    return res.json();
-  });
+  const { data, error, isLoading } = useSWR(
+    "http://localhost:5001/api/books",
+    async (url) => {
+      const res = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+        },
+      });
+      if (!res.ok) throw new Error("エラー");
+      return res.json();
+    }
+  );
 
   if (isLoading) return <p>読み込み中...</p>;
   if (error) return <p>取得に失敗しました</p>;
