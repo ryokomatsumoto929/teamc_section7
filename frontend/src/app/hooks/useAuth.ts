@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-// 既存のフック（未ログインユーザーを/loginへ）
+// 未ログインユーザーを/login へリダイレクト
 export const useRequireAuth = () => {
   const router = useRouter();
 
   useEffect(() => {
-    const token = localStorage.getItem("access_token");
+    const token = localStorage.getItem("token");
 
     if (!token) {
       router.push("/login");
@@ -14,12 +14,12 @@ export const useRequireAuth = () => {
   }, [router]);
 };
 
-// 新規追加：ログイン済みユーザーを/booksへリダイレクト
+// ログイン済みユーザーを/books へリダイレクト
 export const useRedirectIfAuthenticated = () => {
   const router = useRouter();
 
   useEffect(() => {
-    const token = localStorage.getItem("access_token");
+    const token = localStorage.getItem("token");
 
     if (token) {
       router.push("/books");
