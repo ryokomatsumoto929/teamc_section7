@@ -54,14 +54,10 @@ def delete_book(book_id):
     db.session.commit()
     return '', 204
 
-<<<<<<< Updated upstream
-# ✅ 認証関連のルーティング
-=======
 # プリントデバッグを多用する（例：print("########1"), print("########2") など）
 #  → どこまで処理が進んでいるかの確認がしやすくなる
 
 # ✅ 共通：認証関連のルーティング
->>>>>>> Stashed changes
 
 @bp.route('/auth/signup', methods=['POST'])
 def signup():

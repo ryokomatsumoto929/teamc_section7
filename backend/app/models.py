@@ -4,9 +4,6 @@ from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from . import db
 
-<<<<<<< Updated upstream
-
-=======
 # 【要確認！】
 # kazuさんのアドバイスで、下記の db = SQLAlchemy()をコメントアウトして上記 from . import db を追加。
 # backend/app/__init__.py の db = SQLAlchemy()と被ってるから？
@@ -15,7 +12,6 @@ from . import db
 
 
 # db = SQLAlchemy()
->>>>>>> Stashed changes
 
 
 # 👤 ユーザーモデル
