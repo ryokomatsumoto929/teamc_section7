@@ -3,7 +3,6 @@
 
 "use client";
 
-<<<<<<< HEAD:frontend/app/books/page.tsx
 import React, { JSX } from "react"; // JSX型エラー対策
 import useSWR from "swr";
 
@@ -34,12 +33,4 @@ export default function BooksPage(): JSX.Element {
       </ul>
     </div>
   );
-=======
-import { useRequireAuth } from "../hooks/useAuth";
-
-export default function BooksPage() {
-  useRequireAuth(); // 認証チェック
-
-  return <h1>各ユーザーの本の一覧ページ</h1>;
->>>>>>> develop:frontend/src/app/books/page.tsx
 }
