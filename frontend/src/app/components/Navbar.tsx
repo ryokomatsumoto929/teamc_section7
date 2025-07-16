@@ -32,6 +32,7 @@ export default function Navbar() {
         <>
           {/* ログインしている時だけ表示 */}
           <Link href="/books">本一覧</Link>
+          <Link href="/books/new">新規追加</Link>
           <LogoutButton />
         </>
       ) : (
