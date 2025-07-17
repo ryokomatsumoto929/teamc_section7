@@ -1,5 +1,5 @@
 // 「新しく本を登録する」ためのページ
-// 成功すれば /books に戻って一覧が更新される。入力チェックも必要（空欄は登録できない、など）
+// 成功すれば / に戻って一覧が更新される。入力チェックも必要（空欄は登録できない、など）
 
 "use client"; // クライアントコンポーネント
 
@@ -37,9 +37,9 @@ export default function NewBookPage() {
         body: JSON.stringify({ title, author }),
       });
 
-      // 成功したら一覧ページに移動
+      // 成功したらトップページ（みんなの書籍一覧）に移動
       if (response.ok) {
-        router.push("/books");
+        router.push("/");
       } else {
         // 失敗した場合のエラー表示
         const data = await response.json();
