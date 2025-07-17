@@ -14,6 +14,29 @@ def get_books():
     books = Book.query.filter_by(user_id=current_user_id).order_by(Book.created_at.desc()).all()
     return jsonify([book.to_dict() for book in books]), 200
 
+@bp.route('/books/all', methods=['GET'])
+def get_all_books():
+    """全ユーザーの書籍を取得（認証不要）"""
+    try:
+        # 全ての書籍を新しい順に取得
+        books = Book.query.order_by(Book.created_at.desc()).all()
+        
+        # 各書籍の情報に投稿者名を含める
+        books_data = []
+        for book in books:
+            book_dict = book.to_dict()
+            # ユーザー情報を追加
+            if book.user:
+                book_dict['user_name'] = book.user.username
+            else:
+                book_dict['user_name'] = 'Unknown'
+            books_data.append(book_dict)
+        
+        return jsonify(books_data), 200
+    except Exception as e:
+        print(f"Error in get_all_books: {e}")
+        return jsonify({'error': 'Failed to fetch books'}), 500
+
 @bp.route('/books', methods=['POST'])
 @jwt_required()
 def create_book():
