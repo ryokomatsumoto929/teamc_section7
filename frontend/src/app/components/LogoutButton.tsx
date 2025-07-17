@@ -8,8 +8,8 @@ export default function LogoutButton() {
   const handleLogout = () => {
     // トークンを削除
     localStorage.removeItem("token");
-    // ログインページへリダイレクト
-    router.push("/login");
+    // ログアウト後、トップページへリダイレクト
+    router.push("/");
   };
 
   return (
