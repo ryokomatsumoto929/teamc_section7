@@ -20,7 +20,7 @@ def create_app():
     jwt.init_app(app)
     
     # 🔧 CORS設定追加
-    CORS(app, origins=['http://localhost:3000'])
+    CORS(app, origins=['http://localhost:3000', 'http://localhost:3001'])
 
     from .routes import bp
     app.register_blueprint(bp)
