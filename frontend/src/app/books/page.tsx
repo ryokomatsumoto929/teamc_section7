@@ -5,8 +5,12 @@
 
 import React, { JSX } from "react"; // JSX型エラー対策
 import useSWR from "swr";
+import Link from "next/link";
+import { useCurrentUser } from "../hooks/useCurrentUser";
 
 export default function BooksPage(): JSX.Element {
+  const { user } = useCurrentUser();
+
   const { data, error, isLoading } = useSWR(
     "http://localhost:5001/api/books",
     async (url) => {
@@ -22,19 +26,26 @@ export default function BooksPage(): JSX.Element {
 
   if (isLoading) return <p>読み込み中...</p>;
   if (error) return <p>取得に失敗しました</p>;
-  if (!data || data.length === 0) return <p>書籍が登録されていません。</p>;
 
   return (
-    <div>
-      <h1>あなたの書籍一覧</h1>
-      <ul>
-        {data.map((book: any) => (
-          <li key={book.id}>
-            {/* XSS対策: JSX式により自動エスケープされる */}
-            <strong>{book.title}</strong> - {book.author}
-          </li>
-        ))}
-      </ul>
+    <div className="container mx-auto p-4">
+      {/* ユーザー名を含むタイトル */}
+      <h1 className="text-2xl font-bold mb-4">
+        {user ? `${user.username}さんの書籍一覧` : "書籍一覧"}
+      </h1>
+
+      {!data || data.length === 0 ? (
+        <p>書籍が登録されていません。</p>
+      ) : (
+        <ul className="space-y-2">
+          {data.map((book: any) => (
+            <li key={book.id} className="border p-3 rounded">
+              {/* XSS対策: JSX式により自動エスケープされる */}
+              <strong>{book.title}</strong> - {book.author}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
