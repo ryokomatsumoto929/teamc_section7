@@ -57,7 +57,7 @@ Flask + Next.js で構築する書籍管理アプリケーション。JWT 認証
 
 ## 📱 画面遷移図
 
-````mermaid
+```mermaid
 flowchart TB
     %% スタイル定義
     classDef public fill:#90EE90,stroke:#006400,stroke-width:2px
@@ -90,11 +90,12 @@ flowchart TB
     %% ログアウト
     MY_BOOKS -->|ログアウト| TOP
     ADD_BOOK -->|ログアウト| TOP
+```
 
-```markdown
 ## 🚀 環境構築
 
 ### 前提条件
+
 - Docker & Docker Compose がインストール済み
 - Node.js 18+ がインストール済み
 - Git がインストール済み
@@ -104,7 +105,7 @@ flowchart TB
 ```bash
 git clone https://github.com/ms-engineer-bc25-06/teamc_section7.git
 cd teamc_section7
-````
+```
 
 ### 2. 環境変数ファイルの作成
 
@@ -150,23 +151,24 @@ teamc_section7/
  ├── README.md              # このファイル
  ├── backend                # Flask API
  │ ├── .env                 # 環境変数（要作成）
- │ ├── main.                # エントリーポイント
+ │ ├── main.py              # エントリーポイント
  │ ├── requirements.txt     # Python依存関係
  │ ├── Dockerfile           # Dockerイメージ定義
  │ └── app/
- │     ├── init.py          # Application Factory
+ │     ├── __init__.py      # Application Factory
  │     ├── models.py        # データベースモデル
  │     ├── routes.py        # APIルート定義
  │     └── utils.py         # バリデーション等
  └── frontend/              # Next.js アプリ
      ├── package.json
-     ├── src/ │ └── app/    # App Router
-     │ ├── page.tsx         # トップページ
-     │ ├── login/           # ログインページ
-     │ ├── signup/          # 新規登録ページ
-     │ ├── books/           # 書籍関連ページ
-     │ ├── components/      # 共通コンポーネント
-     │ └── hooks/           # カスタムフック
+     ├── src/
+     │ └── app/    # App Router
+     │   ├── page.tsx         # トップページ
+     │   ├── login/           # ログインページ
+     │   ├── signup/          # 新規登録ページ
+     │   ├── books/           # 書籍関連ページ
+     │   ├── components/      # 共通コンポーネント
+     │   └── hooks/           # カスタムフック
      └── ...
 ```
 
