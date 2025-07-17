@@ -29,13 +29,40 @@ export default function BooksPage(): JSX.Element {
 
   return (
     <div className="container mx-auto p-4">
+      {/* トップへ戻るボタンを追加 */}
+      <Link href="/">
+        <button className="mb-4 text-blue-600 hover:text-blue-800 flex items-center transition-colors">
+          <svg
+            className="w-4 h-4 mr-1"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+          トップへ戻る
+        </button>
+      </Link>
+
       {/* ユーザー名を含むタイトル */}
       <h1 className="text-2xl font-bold mb-4">
         {user ? `${user.username}さんの書籍一覧` : "書籍一覧"}
       </h1>
 
       {!data || data.length === 0 ? (
-        <p>書籍が登録されていません。</p>
+        <div>
+          <p className="text-gray-600 mb-4">書籍が登録されていません。</p>
+          <Link href="/books/new">
+            <button className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
+              最初の書籍を追加
+            </button>
+          </Link>
+        </div>
       ) : (
         <ul className="space-y-2">
           {data.map((book: any) => (
