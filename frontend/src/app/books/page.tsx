@@ -30,6 +30,7 @@ export default function BooksPage(): JSX.Element {
       <ul>
         {data.map((book: any) => (
           <li key={book.id}>
+            // XSS対策: JSX式により自動的にHTMLエスケープされる
             <strong>{book.title}</strong> - {book.author}
           </li>
         ))}
