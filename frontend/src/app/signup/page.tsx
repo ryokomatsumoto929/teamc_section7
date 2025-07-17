@@ -60,6 +60,9 @@ export default function SignupPage() {
         localStorage.setItem("token", data.access_token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
+        // カスタムイベントを発火
+        window.dispatchEvent(new Event("auth-change"));
+
         // トップページに遷移
         router.push("/");
       } else {
