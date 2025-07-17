@@ -20,8 +20,12 @@ export default function Navbar() {
     // localStorageの変更を監視
     window.addEventListener("storage", checkLoginStatus);
 
+    // カスタムイベントも監視（同じタブ内の変更用）
+    window.addEventListener("auth-change", checkLoginStatus);
+
     return () => {
       window.removeEventListener("storage", checkLoginStatus);
+      window.removeEventListener("auth-change", checkLoginStatus);
     };
   }, []);
 

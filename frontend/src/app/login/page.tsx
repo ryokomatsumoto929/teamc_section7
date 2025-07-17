@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRedirectIfAuthenticated } from "../hooks/useAuth";
 
 export default function LoginPage() {
-  // ログイン済みの場合は/booksへリダイレクト
+  // ログイン済みの場合は/へリダイレクト
   useRedirectIfAuthenticated();
 
   const [formData, setFormData] = useState({
@@ -47,8 +47,11 @@ export default function LoginPage() {
         localStorage.setItem("token", data.access_token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
-        // /books ページに遷移
-        router.push("/books");
+        // カスタムイベントを発火
+        window.dispatchEvent(new Event("auth-change"));
+
+        // ログイン後 トップページに遷移
+        router.push("/");
       } else {
         // ログイン失敗
         setError(data.error || "ログインに失敗しました");

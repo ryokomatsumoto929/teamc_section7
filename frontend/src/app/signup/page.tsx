@@ -60,8 +60,8 @@ export default function SignupPage() {
         localStorage.setItem("token", data.access_token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
-        // /books ページに遷移
-        // router.push("/books");
+        // トップページに遷移
+        router.push("/");
       } else {
         // 登録失敗
         if (data.field_errors) {
