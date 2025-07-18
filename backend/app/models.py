@@ -30,7 +30,33 @@ class User(db.Model):
     def set_password(self, password):
         self.password_hash = generate_password_hash(password, method='pbkdf2:sha256')
 
+# 🔐 パスワードセキュリティ実装 
+    
+#     セキュリティ対策:
+#     - pbkdf2:sha256: 業界標準のハッシュ化方式
+#     - Werkzeugによる自動ソルト生成: レインボーテーブル攻撃を防御
+    
+#     防御する攻撃:
+#     - レインボーテーブル攻撃: 事前計算されたハッシュ辞書による高速解読
+#     - ブルートフォース攻撃: 総当たりでパスワードを解読
+    
+#     技術詳細:
+#     - Werkzeug: Flaskの基盤ライブラリによるセキュリティ機能ここでソルトの取得をしている
+#     - ソルト: ユーザーごとにランダム生成される文字列
+#     - ハッシュ化: 不可逆な暗号化（元のパスワードは復元不可能）
+    
+#     - Firebase等のサービスでは内部で自動処理される部分
+
     def check_password(self, password):
+    #     パスワード照合処理
+    
+    # 照合の流れ:
+    # 1. 保存されたハッシュからソルトを取得
+    # 2. 入力パスワード + ソルトで再ハッシュ化  
+    # 3. 既存ハッシュと新ハッシュを比較
+    # 4. 一致すれば認証成功
+    
+   
         return check_password_hash(self.password_hash, password)
 
     def to_dict(self):
