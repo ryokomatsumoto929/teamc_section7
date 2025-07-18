@@ -84,6 +84,15 @@ def delete_book(book_id):
 
 @bp.route('/auth/signup', methods=['POST'])
 def signup():
+#   ユーザー登録API - セキュアな認証実装
+    
+#     🔐 実装したセキュリティ機能:
+#     1. 入力バリデーション - XSS/SQLインジェクション対策
+#     2. 重複チェック - データ整合性保証
+#     3. パスワードハッシュ化 - Werkzeug pbkdf2による強力な暗号化
+#     4. JWT発行 - ステートレス認証システム
+    
+      
     try:
         print("########1")
         data = request.get_json()

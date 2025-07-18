@@ -4,6 +4,25 @@ from app import create_app, db
 from app.models import User
 
 class TestAuthAPI:
+    #  認証API自動テスト - 品質保証の実装
+    
+    # 🧪 テスト駆動開発の実践:
+    # - 5つのテストケースで認証機能を検証
+    # 1,ユーザー登録
+    # 2,ユーザー名重複
+    # 3,ログイン成功
+    # 4,ログイン失敗
+    # 5,データ不足のログイン
+
+    # 🎯 実装した価値:
+    # 1. 手動テストの削減 - 開発効率向上
+    # 2. バグの早期発見 - 品質向上  
+    # 3. リファクタリングの安全性 - 保守性向上
+    
+    # 📈 GitHub Actionsと連携:
+    # - プッシュ時の自動テスト実行
+    # - PR前の品質チェック
+    
     @pytest.fixture
     def app(self):
         """テスト用のFlaskアプリを作成"""
